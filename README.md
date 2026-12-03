@@ -1,4 +1,4 @@
-# WinRx Pharmacy V10 installer analysis
+# Pharmacy software installer analysis
 
 The input is a 241,128,736-byte Windows x86 GUI executable built around the Gentee launcher. The embedded installer configuration is consistent with CreateInstall. The SHA-256 of the input is `ecbaea8e185cf5ebf887bda872b363f8a2e7fb7e7e392c2992e51565b8eff173`.
 
@@ -24,7 +24,7 @@ The launcher was disassembled with objdump. The two embedded blocks were recover
 
 ## Installer configuration
 
-The recovered strings identify Applied Robotics Inc., the product name WinRx Pharmacy, and the default destination `C:\WinRx`. They show a desktop shortcut targeting `WinRxPharmacy.exe`, an uninstall executable and INI file, and the silent-install argument `-silent`. File and command strings reference Arial Narrow fonts, `mswinsck.ocx`, Windows' `regsvr32.exe`, `AUTOMED.dll`, and several BBox libraries. These strings describe setup configuration and code paths. The analysis did not observe which paths run during a real installation.
+The recovered strings identify Applied Robotics Inc. and specify a default installation directory, a desktop shortcut that launches the pharmacy application, an uninstall executable and INI file, and the silent-install argument `-silent`. File and command strings reference Arial Narrow fonts, `mswinsck.ocx`, Windows' `regsvr32.exe`, `AUTOMED.dll`, and several BBox libraries. These strings describe setup configuration and code paths. The analysis did not observe which paths run during a real installation.
 
 ## Remaining application payload
 
@@ -32,4 +32,4 @@ The large appended data begins at file offset `0x1f000`. Neither tested version 
 
 ## Custom prescription labels
 
-The recovered setup strings contain installer UI labels. They provide no evidence of a prescription label designer, editable label templates, or printer configuration. Determining whether WinRx supports custom layouts requires inspecting the installed application and its companion files for template formats, layout settings, and print entry points.
+The recovered setup strings contain installer UI labels. They provide no evidence of a prescription label designer, editable label templates, or printer configuration. Determining whether the application supports custom layouts requires inspecting the installed application and its companion files for template formats, layout settings, and print entry points.
